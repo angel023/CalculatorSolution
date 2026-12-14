@@ -52,9 +52,9 @@
         /// </summary>
         public bool IsOdd(int number)
         {
-            return number % 2 == 1;
+            // "!= 0" also works for negatives, because in C# -3 % 2 is -1, not 1
+            return number % 2 != 0;
         }
-
 
     }
 }
