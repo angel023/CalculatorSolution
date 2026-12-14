@@ -33,11 +33,15 @@
         /// </summary>
         public int Power(int baseNumber, int exponent)
         {
-            int result = baseNumber;
-            for (int i = 1; i < exponent; i++)
+            // Any number raised to the power of 0 is 1, so start from 1
+            int result = 1;
+
+            // Multiply by baseNumber exactly "exponent" times
+            for (int i = 0; i < exponent; i++)
             {
                 result *= baseNumber;
             }
+
             return result;
         }
 
