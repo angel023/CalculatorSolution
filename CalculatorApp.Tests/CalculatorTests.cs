@@ -3,6 +3,16 @@ namespace CalculatorApp.Tests
     [TestFixture]
     public class CalculatorTests
     {
+        // Shared field, available to all tests in this class
+        private Calculator calculator;
+
+        // Runs BEFORE EACH test, so every test gets a fresh Calculator
+        [SetUp]
+        public void Setup()
+        {
+            calculator = new Calculator();
+        }
+
         // One test, 4 different data sets: (a, b, expected result)
         [TestCase(2, 5, 7)]
         [TestCase(-4, -9, -13)]
@@ -10,9 +20,6 @@ namespace CalculatorApp.Tests
         [TestCase(-5, 5, 0)]
         public void Add_TwoNumbers_ReturnsSum(int a, int b, int expected)
         {
-            // Arrange
-            var calculator = new Calculator();
-
             // Act
             int result = calculator.Add(a, b);
 
@@ -27,7 +34,6 @@ namespace CalculatorApp.Tests
         [TestCase(7, 0, 0)]
         public void Multiply_TwoNumbers_ReturnsProduct(int a, int b, int expected)
         {
-            var calculator = new Calculator();
 
             int result = calculator.Multiply(a, b);
 
@@ -37,7 +43,6 @@ namespace CalculatorApp.Tests
         [Test]
         public void Subtract_BiggerMinusSmaller_ReturnsPositive()
         {
-            var calculator = new Calculator();
 
             int result = calculator.Subtract(10, 4);
 
@@ -47,7 +52,6 @@ namespace CalculatorApp.Tests
         [Test]
         public void Divide_TwoNumbers_ReturnsDecimalResult()
         {
-            var calculator = new Calculator();
 
             double result = calculator.Divide(7, 2);
 
@@ -58,8 +62,6 @@ namespace CalculatorApp.Tests
         [Test]
         public void Divide_ByZero_ThrowsDivideByZeroException()
         {
-            // Arrange
-            var calculator = new Calculator();
 
             // Act + Assert: the lambda is executed by NUnit, which catches the exception
             var exception = Assert.Throws<DivideByZeroException>(() => calculator.Divide(10, 0));
