@@ -69,5 +69,35 @@ namespace CalculatorApp.Tests
             // Verify the error message as well, not only the exception type
             Assert.That(exception?.Message, Is.EqualTo("Dividing by 0 is not possible!"));
         }
+
+        [TestCase(2, 3, 8)]
+        [TestCase(2, 0, 1)]
+        [TestCase(5, 1, 5)]
+        public void Power_TwoPositive_PositiveResult(int a, int b, int expected)
+        {
+            int result = calculator.Power(a, b);
+
+            Assert.That(result, Is.EqualTo(expected));
+        }
+
+        [TestCase(1, true)]
+        [TestCase(-3, true)]
+        [TestCase(501, true)]
+        public void IsOdd_OddNumbers_True(int a,bool expected)
+        {
+            bool result = calculator.IsOdd(a);
+
+            Assert.That(result, Is.EqualTo(expected));
+        }
+
+        [TestCase(2, false)]
+        [TestCase(1024, false)]
+        [TestCase(-500, false)]
+        public void IsOdd_EvenNumbers_False(int a,bool expected)
+        {
+            bool result = calculator.IsOdd(a);
+
+            Assert.That(result, Is.EqualTo(expected));
+        }
     }
 }
