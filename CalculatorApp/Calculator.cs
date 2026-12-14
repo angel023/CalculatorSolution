@@ -26,8 +26,30 @@
             return x * y;
         }
 
+        /// <summary>
+        /// REQUIREMENT: Returns baseNumber raised to the power of exponent.
+        /// The exponent is always 0 or greater.
+        /// Examples: Power(2, 3) = 8, Power(5, 1) = 5
+        /// </summary>
+        public int Power(int baseNumber, int exponent)
+        {
+            int result = baseNumber;
+            for (int i = 1; i < exponent; i++)
+            {
+                result *= baseNumber;
+            }
+            return result;
+        }
 
-
+        /// <summary>
+        /// REQUIREMENT: Returns true if the number is odd, otherwise false.
+        /// Works for ALL integers.
+        /// Examples: IsOdd(3) = true, IsOdd(4) = false
+        /// </summary>
+        public bool IsOdd(int number)
+        {
+            return number % 2 == 1;
+        }
 
 
     }
